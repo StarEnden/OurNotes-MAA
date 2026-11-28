@@ -16,6 +16,7 @@
             "LaunchAdTopX",
             "LaunchActivityAdX",
             "LaunchNoticeClose",
+            "LaunchUpdateInfoClose",
             "LaunchSongSplash",
             "LaunchDateChange",
             "LaunchStoryReveal",
@@ -312,6 +313,29 @@
         "timeout": 8000,
         "post_delay": 2500
     },
+    "LaunchUpdateInfoClose": {
+        "description": "【大版本更新情报弹窗】1.2.0 首次启动会在主界面弹「Ver1.2.0 更新情报」浮层（UPDATEd 便签样式），只有右上角 ×，没有文字按钮；它盖住主界面「演出」按钮，LaunchHome 的 OCR 会一直被挡（2026-11-28 实测：客户端升到 1.2.0 后 LaunchGame 323s 卡在 LaunchHome 4000）。只认这个弹窗专属标题「更新情报」，点右上角 ×（@720p 约 1079,109）。",
+        "recognition": "OCR",
+        "expected": "更新情报|更新情報",
+        "roi": [
+            250,
+            120,
+            760,
+            160
+        ],
+        "action": "Click",
+        "target": [
+            1059,
+            89,
+            40,
+            40
+        ],
+        "next": [
+            "LaunchGame"
+        ],
+        "timeout": 6000,
+        "post_delay": 1500
+    },
     "LaunchClientApp": {
         "description": "【启动客户端】StartApp 拉起游戏本体（enabled 默认 false，GUI 勾选后打开）。max_hit=1 只拉一次；拉完进 LaunchBootWait 等待加载。",
         "recognition": "DirectHit",
@@ -361,6 +385,7 @@
             "LaunchAdTopX",
             "LaunchActivityAdX",
             "LaunchNoticeClose",
+            "LaunchUpdateInfoClose",
             "LaunchSongSplash",
             "LaunchDateChange",
             "LaunchStoryReveal",

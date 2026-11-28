@@ -385,6 +385,7 @@
         ],
         "action": "Click",
         "next": [
+            "ShopAdCloseTWG",
             "DClickEntry"
         ],
         "timeout": 20000,
@@ -525,6 +526,7 @@
         ],
         "action": "Click",
         "next": [
+            "ShopAdCloseLB",
             "SClickCatalog"
         ],
         "timeout": 20000,

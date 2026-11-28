@@ -129,21 +129,46 @@
         "max_hit": 20,
         "next": [
             "GiftPopupOK",
+            "GiftUnlockGallery",
             "GiftClaim",
             "GiftClose"
         ],
         "timeout": 6000,
         "post_delay": 2000
     },
+    "GiftUnlockGallery": {
+        "description": "【沉浸式主页解锁·多页画廊】2026-11-28 客户端 1.2.0 实测：礼物领取里若含新「沉浸式主页」，会弹一叠「沉浸式主页解锁」整页画廊（一次 4 页，标题「…已解锁新的沉浸式主页」，底部只有「关闭」@720p(640,584)）。它不处理就会顶掉 GiftClose（旧 ROI 只到 x=620，连按钮都框不住）。点关闭逐页翻，max_hit=6 有界。",
+        "recognition": "OCR",
+        "expected": "沉浸式主页解锁|沉浸式主頁解鎖|已解锁新的沉浸式主页|已解鎖新的沉浸式主頁",
+        "roi": [
+            340,
+            60,
+            600,
+            90
+        ],
+        "action": "Click",
+        "target": [
+            640,
+            584
+        ],
+        "max_hit": 6,
+        "next": [
+            "GiftUnlockGallery",
+            "GiftClaim",
+            "GiftClose"
+        ],
+        "timeout": 5000,
+        "post_delay": 1200
+    },
     "GiftClose": {
-        "description": "礼物盒页左下「关闭」→ 关掉后多半已在主界面，故先试房子图标、再直接判主界面收尾。",
+        "description": "礼物盒页左下「关闭」→ 关掉后多半已在主界面，故先试房子图标、再直接判主界面收尾。⚠️ 2026-11-28 1.2.0 把 ROI 放宽到 x=800：旧 [380,600,240,110] 右边界 620 恰好卡在「关闭」文字左缘，弹窗叠上来时直接认不到（实测 OCR 空串 7 次）。",
         "recognition": "OCR",
         "expected": "关闭|關閉|關開",
         "roi": [
             380,
-            600,
-            240,
-            110
+            540,
+            420,
+            170
         ],
         "action": "Click",
         "next": [

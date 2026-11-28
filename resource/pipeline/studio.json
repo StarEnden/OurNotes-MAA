@@ -97,7 +97,8 @@
         ],
         "max_hit": 4,
         "next": [
-            "StudioRewardTitle",
+            "StudioDrainOK",
+            "StudioDrainLevel",
             "StudioClickHome"
         ],
         "timeout": 8000,
@@ -108,6 +109,50 @@
                 "一键领取"
             ]
         ]
+    },
+    "StudioDrainOK": {
+        "description": "【奖励弹窗·OK 循环】2026-11-28 客户端 1.2.0 实测：录音室「一键领取」会连出 4+ 个「获得奖励」（每个乐队一张，互不相连），原来的线性 1/6…6/6 链在弹窗动画间隙会漏配、提前去点主页，结果奖励页补弹在主界面上、StudioDone 失配。改为有界循环：只认右下 OK，逐个点掉。max_hit=12 用尽后落到主页收尾。",
+        "recognition": "OCR",
+        "expected": "^OK$",
+        "roi": [
+            700,
+            600,
+            520,
+            120
+        ],
+        "action": "Click",
+        "max_hit": 12,
+        "next": [
+            "StudioDrainOK",
+            "StudioDrainLevel",
+            "StudioClickHome"
+        ],
+        "timeout": 5000,
+        "post_delay": 1500
+    },
+    "StudioDrainLevel": {
+        "description": "【练习等级提升页】奖励弹窗之间会插一页「LEVEL UP / 练习Lv 62→63」，没有 OK 按钮、点任意处继续。原链只把它混在标题节点的 expected 里，没有对应的点击，导致漏过它、点主页后它才补弹。",
+        "recognition": "OCR",
+        "expected": "LEVEL ?UP|练习LV|练习Lv",
+        "roi": [
+            200,
+            40,
+            900,
+            300
+        ],
+        "action": "Click",
+        "target": [
+            640,
+            420
+        ],
+        "max_hit": 6,
+        "next": [
+            "StudioDrainOK",
+            "StudioDrainLevel",
+            "StudioClickHome"
+        ],
+        "timeout": 4000,
+        "post_delay": 1200
     },
     "StudioPopupOK": {
         "description": "领取弹窗确认：只认「OK」，点完回去再点一次一键领取（可能分多批），最终由 StudioClaim 的 max_hit 用尽后落到主页收尾。",
@@ -145,10 +190,51 @@
             40
         ],
         "next": [
+            "StudioHomeLevelUp",
+            "StudioHomeRewardOK",
             "StudioDone"
         ],
         "timeout": 12000,
         "post_delay": 2500
+    },
+    "StudioHomeLevelUp": {
+        "description": "【回主页后的迟到 LEVEL UP 页】2026-11-28 1.2.0 实测：回主页后可能先补弹「LEVEL UP / 练习Lv 62→63」整页（没有 OK，点任意处继续），再补弹「获得奖励」。识别标题后点中央 [640,420]；max_hit=2 防止在主界面误判后反复点。",
+        "recognition": "OCR",
+        "expected": "LEVEL ?UP|练习LV|练习Lv",
+        "roi": [
+            200,
+            40,
+            900,
+            300
+        ],
+        "action": "Click",
+        "target": [
+            640,
+            420
+        ],
+        "max_hit": 2,
+        "next": [
+            "StudioHomeLevelUp",
+            "StudioHomeRewardOK",
+            "StudioDone"
+        ],
+        "timeout": 5000
+    },
+    "StudioHomeRewardOK": {
+        "description": "【回主页后的迟到奖励弹窗】录音室「一键领取」会连出多个「获得奖励」弹窗；2026-11-28 客户端 1.2.0 实测：点主页图标返回后还会补弹一个，正好盖住主界面「演出」按钮 → StudioDone 连续 13 次失配、任务 4000。主界面右下区域本来没有「OK」字样，所以本节点在主页只认 OK（ROI [700,600,520,120]），点掉后再确认主界面。",
+        "recognition": "OCR",
+        "expected": "^OK$",
+        "roi": [
+            700,
+            600,
+            520,
+            120
+        ],
+        "action": "Click",
+        "next": [
+            "StudioDone"
+        ],
+        "timeout": 6000
     },
     "StudioDone": {
         "description": "完成条件：回到主界面（OCR 认底部导航「演出」）→ 不点击，任务成功结束。",

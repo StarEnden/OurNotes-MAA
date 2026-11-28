@@ -13,6 +13,48 @@
         "next": [],
         "timeout": 10000
     },
+    "ShopAdCloseTWG": {
+        "description": "【商店入口·活动礼包弹窗】进入商店可能先弹活动礼包宣传浮层（2026-11-28 客户端 1.2.0 实测 Black Friday：标题「Black Friday 庆典 / 超值期间限定礼包贩售中！」、只有底部「关闭」）。它盖住商店页，DClickEntry 认不到 T.G.W 面板 → TWGDaily 4000。关掉后继续进 T.G.W 面板。",
+        "recognition": "OCR",
+        "expected": "Black ?Friday|超值.*礼包贩售中|超值.*禮包販售中|期间限定礼包|期間限定禮包",
+        "roi": [
+            400,
+            80,
+            500,
+            110
+        ],
+        "action": "Click",
+        "target": [
+            640,
+            666
+        ],
+        "next": [
+            "DClickEntry"
+        ],
+        "timeout": 6000,
+        "post_delay": 1500
+    },
+    "ShopAdCloseLB": {
+        "description": "【商店入口·活动礼包弹窗·LiveBoost 版】同 ShopAdCloseTWG，只是关掉后继续走「专享商品目录」，不要拐进 T.G.W 面板。",
+        "recognition": "OCR",
+        "expected": "Black ?Friday|超值.*礼包贩售中|超值.*禮包販售中|期间限定礼包|期間限定禮包",
+        "roi": [
+            400,
+            80,
+            500,
+            110
+        ],
+        "action": "Click",
+        "target": [
+            640,
+            666
+        ],
+        "next": [
+            "SClickCatalog"
+        ],
+        "timeout": 6000,
+        "post_delay": 1500
+    },
     "HomeConfirm": {
         "description": "【批量任务前置确认】只读确认当前位于主界面：识别底部导航「演出」，不点击、不改变游戏状态。",
         "recognition": "DirectHit",
