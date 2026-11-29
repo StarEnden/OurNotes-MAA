@@ -1,6 +1,6 @@
 {
   "files": {
-    "interface.json": 1795272958245,
+    "interface.json": 1795923675206,
     "logo.ico": 1791041365247,
     "resource/announcement/使用须知.md": 1794718219071,
     "resource/image/claim_daily_btn.png": 1791036711562,
@@ -50,7 +50,7 @@
     "resource/pipeline/recruit.json": 1792909472941,
     "resource/pipeline/studio.json": 1795875976087
   },
-  "generated_at": 1795923305811,
+  "generated_at": 1795923675518,
   "generator": "ournotes-maa tools/resource_check.py",
-  "version": "0.1.17"
+  "version": "0.1.18"
 }
