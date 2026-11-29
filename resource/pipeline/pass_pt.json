@@ -10,6 +10,7 @@
             "LaunchDateChange",
             "PassPopupOK",
             "PassIntro",
+            "PassNoSeason",
             "PassClickCard",
             "PassOnTasks",
             "PassOnPass",
@@ -19,7 +20,7 @@
         "pre_delay": 500
     },
     "PassClickCard": {
-        "description": "主界面右侧 PASS 卡 logo：OCR 认卡面 PASS 字样（框架实测读作 IPASS，故用 .*PASS.*）。roi 放宽覆盖右侧整列，卡面会随主题/进度变化位置也能认到。",
+        "description": "主界面右侧 PASS 卡 logo：OCR 认卡面 PASS 字样（框架实测读作 IPASS，故用 .*PASS.*）。roi 放宽覆盖右侧整列，卡面会随主题/进度变化位置也能认到。【2026-11-29 1.2.0 赛季空档】点此卡只弹 2 秒横幅「当前没有进行中的任务通行证」→ 由 PassNoSeason 接住；post_delay 从 3000 降到 700，否则横幅早已消失、必然漏配。正常赛季页面加载慢也没关系，后续候选节点会在 timeout 内重试。",
         "recognition": "OCR",
         "expected": ".*PASS.*",
         "roi": [
@@ -30,12 +31,29 @@
         ],
         "action": "Click",
         "next": [
+            "PassNoSeason",
             "PassPopupOK",
             "PassClickSeasonBanner",
             "PassOnPass"
         ],
         "timeout": 15000,
-        "post_delay": 3000
+        "post_delay": 700
+    },
+    "PassNoSeason": {
+        "description": "【1.2.0 赛季空档】点主界面 PASS 卡后，屏幕中部横条弹「当前没有进行中的任务通行证。」，约 2 秒自动消失、人仍停在主界面（2026-11-29 实测：1080p 文本 y≈545，水平居中）。识别到即视为本季无通行证 → 直接 PassDone 收尾，不点任何东西。roi 按 720p 覆盖居中横幅（x 420~860、y 330~400）。",
+        "recognition": "OCR",
+        "expected": "当前没有进行中的任务通行证|當前沒有進行中的任務通行證",
+        "roi": [
+            420,
+            330,
+            440,
+            70
+        ],
+        "action": "DoNothing",
+        "next": [
+            "PassDone"
+        ],
+        "timeout": 3000
     },
     "PassClickSeasonBanner": {
         "description": "PASS 页面左侧开服纪念·赛季任务·通行证横幅：进入对应赛季任务页面，再检查通行证任务红点。",
@@ -585,6 +603,7 @@
             "LaunchDateChange",
             "PassPopupOK",
             "PassIntro",
+            "PassNoSeason",
             "PassClickCard",
             "PassOnTasks",
             "PassOnPass",
@@ -624,6 +643,7 @@
             "LaunchDateChange",
             "PassPopupOK",
             "PassIntro",
+            "PassNoSeason",
             "PassClickCard",
             "PassOnTasks",
             "PassOnPass",
