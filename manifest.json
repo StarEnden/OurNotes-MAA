@@ -39,18 +39,18 @@
     "resource/model/ocr/det.onnx": 1791036711623,
     "resource/model/ocr/keys.txt": 1791036711624,
     "resource/model/ocr/rec.onnx": 1791036711719,
-    "resource/pipeline/common.json": 1791086998882,
-    "resource/pipeline/daily_twg.json": 1794074378880,
+    "resource/pipeline/common.json": 1795875234313,
+    "resource/pipeline/daily_twg.json": 1795875279258,
     "resource/pipeline/free_live.json": 1792859687840,
-    "resource/pipeline/gift_box.json": 1794074378885,
-    "resource/pipeline/launch_game.json": 1795272949861,
+    "resource/pipeline/gift_box.json": 1795876947982,
+    "resource/pipeline/launch_game.json": 1795874976849,
     "resource/pipeline/missions.json": 1794074378883,
     "resource/pipeline/ournotes.json": 1791708311590,
-    "resource/pipeline/pass_pt.json": 1795272949951,
+    "resource/pipeline/pass_pt.json": 1795919030215,
     "resource/pipeline/recruit.json": 1792909472941,
-    "resource/pipeline/studio.json": 1795272949602
+    "resource/pipeline/studio.json": 1795875976087
   },
-  "generated_at": 1795273072885,
+  "generated_at": 1795923305811,
   "generator": "ournotes-maa tools/resource_check.py",
   "version": "0.1.17"
 }
